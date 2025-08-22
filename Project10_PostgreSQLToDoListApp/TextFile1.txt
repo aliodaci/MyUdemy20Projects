@@ -1,0 +1,43 @@
+﻿
+//delete a category 
+var connection = new Npgsql.NpgsqlConnection(conn);
+int categoryId = Convert.ToInt32(txtCategoryId.Text.Trim());
+string sql = "DELETE FROM categories WHERE \"CategoryId\" = @categoryId";
+using (Npgsql.NpgsqlCommand cmd = new Npgsql.NpgsqlCommand(sql, connection))
+{
+    cmd.Parameters.AddWithValue("@categoryId", categoryId);
+    try
+    {
+        connection.Open();
+        //
+        cmd.ExecuteNonQuery();
+        MessageBox.Show("Category deleted successfully.");
+        CategoryList();
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show("Error: " + ex.Message);
+    }
+    finally
+    {
+        connection.Close();
+    
+    //todo list listeleme
+    /*var conn = new Npgsql.NpgsqlConnection(connectionString);
+            string sql = "SELECT * FROM todolist";
+            Npgsql.NpgsqlDataAdapter da = new Npgsql.NpgsqlDataAdapter(sql, conn);
+            DataSet ds = new DataSet();
+            try
+            {
+                conn.Open();
+                da.Fill(ds, "todolist");
+                dataGridView1.DataSource = ds.Tables["todolist"];
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+            finally
+            {
+                conn.Close();
+            }*/

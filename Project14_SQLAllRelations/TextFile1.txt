@@ -1,0 +1,39 @@
+﻿use Db14Project20
+Create Table Teams
+(
+TeamId int Primary key identity(1,1),
+TeamName nvarchar(100),
+TeamCountry nvarchar(100)
+)
+Create Table TeamDetails
+(
+TeamDetailId int identity(1,1) primary key,
+TeamId int unique,
+TeamColor nvarchar(50),
+TeamCity nvarchar(50),
+TeamValue decimal(18,2)
+Foreign key (TeamId) references Teams(TeamId)
+)
+
+Create Table Players
+(
+PlayerId int primary key identity(1,1),
+PlayerName nvarchar(50),
+TeamId int,
+Foreign key (TeamId) references Teams(TeamId)
+)
+
+Create table Sponsors
+(
+SponsorId int identity(1,1) primary key,
+SponsorName nvarchar(50)
+)
+
+Create table TeamSponsors
+(
+TeamId int,
+SponsorId int,
+Primary key(TeamId, SponsorId),
+Foreign key (TeamId) references Teams(TeamId),
+Foreign Key (SponsorId) references Sponsors(SponsorId)
+)

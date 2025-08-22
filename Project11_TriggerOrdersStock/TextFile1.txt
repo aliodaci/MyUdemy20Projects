@@ -1,0 +1,26 @@
+﻿create trigger increaseprocesscounts
+on TblOrder
+after insert as
+update TblProcess set Process+=1
+
+create trigger decreaseprocesscounts
+on TblOrder
+after insert as
+update TblProcess set Process-=1
+
+select * from TblProcess
+
+create trigger decreaseproductstockcount
+on TblOrder
+after insert as
+declare @productQuantity int
+declare @productId int
+select @productQuantity=Quantity,@productId=ProductId from inserted
+update TblProduct set ProductStock-=@productQuantity where @productId=ProductId
+
+create trigger addtotalpricetocashregisterbalance
+on TblOrder
+after insert as
+declare @totalPrice decimal(18,2)
+select @totalPrice=TotalPrice from inserted
+update TblCashRegister set Balance+=@totalPrice
